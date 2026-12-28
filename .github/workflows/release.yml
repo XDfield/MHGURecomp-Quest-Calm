@@ -1,0 +1,28 @@
+name: Publish release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub Release v0.1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view v0.1.0 >/dev/null 2>&1; then
+            echo "Release v0.1.0 already exists"
+            exit 0
+          fi
+          gh release create v0.1.0 \
+            release/MHGURecomp-Quest-Calm_v0.1.0.zip \
+            --title "v0.1.0 — 任务完成后不被打扰" \
+            --generate-notes
