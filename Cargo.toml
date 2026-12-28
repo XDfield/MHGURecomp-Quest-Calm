@@ -1,0 +1,14 @@
+[package]
+name = "mhgu-quest-calm"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+test = false
+doctest = false
+bench = false
+
+[dependencies]
+mhgu-forge = "2.0.0"
+log = { version = "0.4", default-features = false }
